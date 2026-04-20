@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relative Speed Story Animation</title>
+<style>
+:root{--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#dbe7f5;--accent:#2563eb;--accent2:#16a34a;--warm:#f59e0b}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef6ff 0%,#f9fbfe 100%)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 40px} header,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px}
+header{padding:22px 24px;box-shadow:0 10px 30px rgba(37,99,235,.08);margin-bottom:20px}.panel{padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.05);margin-bottom:18px}
+h1{margin:0 0 8px;font-size:28px} h2.subtitle{margin:0;font-size:22px;color:var(--accent)} .subcn{margin-top:4px;font-size:22px;color:var(--accent2);font-weight:700}
+.note{margin-top:10px;color:var(--muted);line-height:1.8}.problem-title{font-size:24px;font-weight:800;margin:4px 0 8px}.bilingual{line-height:1.7;font-size:16px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:14px}.anim-card,.info-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fcfeff}
+.anim-title,.info-title{font-size:18px;font-weight:800;margin:0 0 10px} canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#dff4ff 0%,#f3fbff 55%,#eef8ec 55%,#eef8ec 100%)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px} button.ctrl{border:none;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--accent);color:#fff;font-weight:700}
+button.ctrl.secondary{background:#64748b} button.ctrl.warn{background:var(--warm);color:#111827}.status{margin-top:10px;color:var(--muted);line-height:1.6}
+.formula{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;line-height:1.8}.formula strong{color:#1d4ed8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)} .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:6px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}h1{font-size:24px}h2.subtitle,.subcn{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Primary_Mathematics_P5GH_Mr. Rick_20260421</h1>
+<h2 class="subtitle">Relative Speed Story Animation</h2>
+<div class="subcn">相對速度情境動畫</div>
+<div class="note">Relative speed is the speed of an object as observed from another moving or stationary body, calculated by comparing their motions.相對速度是指從一個運動或靜止的物體透過比較另一個運動或靜止的物體的運動來計算的速度。</div>
+</header>
+
+<section class="panel">
+<div class="problem-title">1. A pursuit B and run in the same direction | A 追 B 相同方向</div>
+<div class="bilingual"><strong>EN:</strong> A is 60 meters away from the starting point, B starts from the starting point and runs at 10 m/s.<br><strong>中:</strong> A在起點的60米後，B從起點以每秒10米出發追趕。</div>
+<div class="grid">
+<div class="anim-card">
+<div class="anim-title">Story Animation | 情境動畫</div>
+<canvas id="canvas2" width="720" height="320"></canvas>
+<div class="controls">
+<button class="ctrl" onclick="playScene('scene2')">Play 播放</button>
+<button class="ctrl secondary" onclick="pauseScene('scene2')">Pause 暫停</button>
+<button class="ctrl warn" onclick="resetScene('scene2')">Reset 重設</button>
+</div>
+<div class="status" id="status2"></div>
+<div class="legend"><span><span class="dot" style="background:#2563eb"></span>A / A 同學</span><span><span class="dot" style="background:#16a34a"></span>B / B 同學</span><span><span class="dot" style="background:#ef4444"></span>Catch-up point / 追上位置</span></div>
+</div>
+<div class="info-card">
+<div class="info-title">Core Formula | 核心公式</div>
+<div class="formula"><strong>Head start = 60 m</strong><br><strong>領先距離 = 60 米</strong><br><br><strong>Relative speed = 10 - 0 = 10 m/s</strong><br><strong>相對速度 = 10 - 0 = 10 米/秒</strong><br><br><strong>Catch-up time = 60 ÷ 10 = 6 seconds</strong><br><strong>追上時間 = 60 ÷ 10 = 6 秒</strong></div>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="problem-title">2. A pursuit B and run in the same direction | A 追 B 相同方向</div>
+<div class="bilingual"><strong>EN:</strong> A runs at 5 m/s. After A runs 60 meters, B starts from the starting point and runs at 10 m/s.<br><strong>中:</strong> A以每秒5米前進。A前進60米後，B從起點以每秒10米出發追趕。</div>
+<div class="grid">
+<div class="anim-card">
+<div class="anim-title">Story Animation | 情境動畫</div>
+<canvas id="canvas1" width="720" height="320"></canvas>
+<div class="controls">
+<button class="ctrl" onclick="playScene('scene1')">Play 播放</button>
+<button class="ctrl secondary" onclick="pauseScene('scene1')">Pause 暫停</button>
+<button class="ctrl warn" onclick="resetScene('scene1')">Reset 重設</button>
+</div>
+<div class="status" id="status1"></div>
+<div class="legend"><span><span class="dot" style="background:#2563eb"></span>A / A 同學</span><span><span class="dot" style="background:#16a34a"></span>B / B 同學</span><span><span class="dot" style="background:#ef4444"></span>Catch-up point / 追上位置</span></div>
+</div>
+<div class="info-card">
+<div class="info-title">Core Formula | 核心公式</div>
+<div class="formula"><strong>Head start = 60 m</strong><br><strong>領先距離 = 60 米</strong><br><br><strong>Relative speed = 10 - 5 = 5 m/s</strong><br><strong>相對速度 = 10 - 5 = 5 米/秒</strong><br><br><strong>Catch-up time = 60 ÷ 5 = 12 seconds</strong><br><strong>追上時間 = 60 ÷ 5 = 12 秒</strong></div>
+</div>
+</div>
+</section>
+</div>
+
+<script>
+const scenes={
+scene1:{canvasId:'canvas1',statusId:'status1',duration:18,running:false,raf:null,startTs:null,elapsed:0,draw(ctx,t,W,H){const totalTime=24,simTime=Math.min(totalTime,t*(totalTime/18)),left=70,right=W-70,y=H-92;drawBase(ctx,W,H,'Pursuit problem | 追及問題');drawStartEnd(ctx,left,right,y);const aDist=Math.min(120,5*simTime),bDist=simTime<=12?0:Math.min(120,10*(simTime-12));const aX=left+(right-left)*(aDist/120),bX=left+(right-left)*(bDist/120);if(simTime<12){drawLabel(ctx,'B has not started yet | B 尚未出發',W/2-95,y-58)}else{const gap=Math.max(0,aDist-bDist);if(gap>0){ctx.strokeStyle='#ef4444';ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(bX,y-46);ctx.lineTo(aX,y-46);ctx.stroke();ctx.setLineDash([]);drawLabel(ctx,`Gap 距離差: ${gap.toFixed(0)} m`,W/2-70,y-58)}else{drawBurst(ctx,aX,y-28);drawLabel(ctx,'B catches A! B 追上 A！',W/2-72,y-58)}}drawRunner(ctx,aX,y,'#2563eb','A');drawRunner(ctx,bX,y,'#16a34a','B');drawLabel(ctx,`Story time 情境時間: ${simTime.toFixed(1)} s / 24 s`,18,26);drawLabel(ctx,simTime<12?`A head start 領先距離形成中: ${aDist.toFixed(0)} m`:'Relative speed 相對速度: 10 - 5 = 5 m/s',18,50)}},
+scene2:{canvasId:'canvas2',statusId:'status2',duration:6,running:false,raf:null,startTs:null,elapsed:0,draw(ctx,t,W,H){const simTime=Math.min(6,t),left=70,right=W-70,y=H-92;drawBase(ctx,W,H,'Relative speed example | 相對速度例子');drawStartEnd(ctx,left,right,y);const aDist=60,bDist=Math.min(60,10*simTime),aX=left+(right-left)*(aDist/120),bX=left+(right-left)*(bDist/120);const gap=Math.max(0,aDist-bDist);if(gap>0){ctx.strokeStyle='#ef4444';ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(bX,y-46);ctx.lineTo(aX,y-46);ctx.stroke();ctx.setLineDash([]);drawLabel(ctx,`Gap 距離差: ${gap.toFixed(0)} m`,W/2-70,y-58)}else{drawBurst(ctx,aX,y-28);drawLabel(ctx,'B reaches A! B 到達 A！',W/2-68,y-58)}drawRunner(ctx,aX,y,'#2563eb','A');drawRunner(ctx,bX,y,'#16a34a','B');drawLabel(ctx,`Time 時間: ${simTime.toFixed(1)} s / 6 s`,18,26);drawLabel(ctx,'B speed 速度: 10 m/s',18,50)}}
+};
+function drawBase(ctx,W,H,title){ctx.clearRect(0,0,W,H);ctx.fillStyle='#dff4ff';ctx.fillRect(0,0,W,H*0.55);ctx.fillStyle='#eef8ec';ctx.fillRect(0,H*0.55,W,H*0.45);ctx.fillStyle='#7dd3fc';ctx.beginPath();ctx.arc(80,60,28,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(70,55,16,0,Math.PI*2);ctx.arc(92,55,14,0,Math.PI*2);ctx.arc(108,58,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#334155';ctx.font='bold 20px Arial';ctx.fillText(title,18,24);const y=H-92;ctx.strokeStyle='#64748b';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(70,y+16);ctx.lineTo(W-70,y+16);ctx.stroke();for(let i=0;i<=6;i++){const x=70+(W-140)*(i/6);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+8);ctx.lineTo(x,y+24);ctx.stroke();}}
+function drawRunner(ctx,x,y,color,label){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y-32,14,0,Math.PI*2);ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x,y-18);ctx.lineTo(x,y+12);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x-16,y+6);ctx.moveTo(x,y-8);ctx.lineTo(x+16,y+2);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y+12);ctx.lineTo(x-14,y+34);ctx.moveTo(x,y+12);ctx.lineTo(x+16,y+30);ctx.stroke();ctx.fillStyle='#111827';ctx.font='bold 18px Arial';ctx.fillText(label,x-6,y-48);}
+function drawStartEnd(ctx,left,right,y){ctx.fillStyle='#111827';ctx.font='bold 15px Arial';ctx.fillText('Start 起點',left-16,y+48);ctx.fillText('End 終點',right-16,y+48);}
+function drawLabel(ctx,txt,x,y){ctx.font='14px Arial';const m=ctx.measureText(txt).width;ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(x-8,y-16,m+16,24);ctx.strokeStyle='#d1d5db';ctx.strokeRect(x-8,y-16,m+16,24);ctx.fillStyle='#111827';ctx.fillText(txt,x,y);}
+function drawBurst(ctx,x,y){ctx.strokeStyle='#ef4444';ctx.lineWidth=3;for(let i=0;i<8;i++){const ang=i*Math.PI/4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*22,y+Math.sin(ang)*22);ctx.stroke();}ctx.fillStyle='#fef2f2';ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();}
+function renderScene(key){const s=scenes[key],canvas=document.getElementById(s.canvasId),ctx=canvas.getContext('2d');s.draw(ctx,s.elapsed,canvas.width,canvas.height);updateStatus(key);}
+function updateStatus(key){const s=scenes[key],el=document.getElementById(s.statusId);if(key==='scene1'){const simTime=Math.min(24,s.elapsed*(24/18));if(simTime<12){const aDist=5*simTime;el.innerHTML=`A is building a head start. A 正在建立領先距離：<strong>${aDist.toFixed(0)} m</strong>。`;}else{const aDist=5*simTime,bDist=10*(simTime-12),gap=Math.max(0,aDist-bDist);el.innerHTML=gap>0?`The gap is shrinking by <strong>5 m</strong> each second. Current gap 目前距離差: <strong>${gap.toFixed(0)} m</strong>.`:`<strong>B catches A.</strong> Because they run in the same direction, the speeds are subtracted. 因為同向而行，所以速度相減。`;}}else{const gap=Math.max(0,60-10*s.elapsed);el.innerHTML=gap>0?`B is closing a <strong>${gap.toFixed(0)} m</strong> gap. B 正在縮短距離差。`:`<strong>B reaches A.</strong> B 已到達 A 的位置。`;}}
+function animate(key,ts){const s=scenes[key];if(!s.running)return;if(s.startTs===null)s.startTs=ts-s.elapsed*1000;s.elapsed=(ts-s.startTs)/1000;if(s.elapsed>=s.duration){s.elapsed=s.duration;s.running=false;}renderScene(key);if(s.running)s.raf=requestAnimationFrame(t=>animate(key,t));}
+function playScene(key){const s=scenes[key];if(s.running)return;s.running=true;s.startTs=null;s.raf=requestAnimationFrame(t=>animate(key,t));}
+function pauseScene(key){const s=scenes[key];s.running=false;if(s.raf)cancelAnimationFrame(s.raf);}
+function resetScene(key){pauseScene(key);scenes[key].elapsed=0;renderScene(key);}
+Object.keys(scenes).forEach(renderScene);
+</script>
+</body>
+</html>
